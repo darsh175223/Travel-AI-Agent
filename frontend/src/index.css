@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark Mode Travel Planning Design System */
+@layer base {
+  :root {
+    /* Dark theme - primary palette */
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+    
+    /* Travel-themed accent colors */
+    --travel-primary: 184 91% 47%;
+    --travel-primary-dark: 184 91% 37%;
+    --travel-secondary: 217 91% 60%;
+    --travel-accent: 280 83% 57%;
+    
+    /* Card and surface colors */
+    --card: 225 71% 8%;
+    --card-foreground: 210 40% 98%;
+    --card-hover: 225 71% 10%;
+    
+    /* Interactive elements */
+    --primary: 184 91% 47%;
+    --primary-foreground: 222 84% 4.9%;
+    --primary-hover: 184 91% 57%;
+    
+    --secondary: 225 71% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --secondary-hover: 225 71% 15%;
+    
+    --muted: 225 71% 12%;
+    --muted-foreground: 215 20.2% 65.1%;
+    
+    --accent: 225 71% 12%;
+    --accent-foreground: 210 40% 98%;
+    
+    /* Feedback colors */
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+    
+    /* Form elements */
+    --border: 225 71% 15%;
+    --input: 225 71% 12%;
+    --input-focus: 225 71% 15%;
+    --ring: 184 91% 47%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(184 91% 47%), hsl(217 91% 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(225 71% 8%), hsl(225 71% 12%));
+    --gradient-hero: linear-gradient(135deg, hsl(222 84% 4.9%), hsl(225 71% 8%), hsl(184 91% 15%));
+    --gradient-card: linear-gradient(145deg, hsl(225 71% 8%), hsl(225 71% 10%));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(222 84% 4.9% / 0.3);
+    --shadow-medium: 0 8px 25px -5px hsl(222 84% 4.9% / 0.4);
+    --shadow-large: 0 20px 40px -10px hsl(222 84% 4.9% / 0.5);
+    --shadow-glow: 0 0 40px hsl(184 91% 47% / 0.2);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-card;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    @apply rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-hover;
+  }
+}
+
+@layer components {
+  /* Glass effect utilities */
+  .glass {
+    background: hsla(225, 71%, 8%, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsla(225, 71%, 15%, 0.3);
+  }
+  
+  .glass-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(8px);
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-soft);
+  }
+  
+  /* Interactive hover effects */
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-lg;
+    transform-origin: center;
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  /* Loading animations */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes pulse-glow {
+    from {
+      box-shadow: 0 0 20px hsl(184 91% 47% / 0.4);
+    }
+    to {
+      box-shadow: 0 0 40px hsl(184 91% 47% / 0.8);
+    }
+  }
+  
+  /* Text gradient effects */
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Smooth reveal animations */
+  .reveal-up {
+    animation: reveal-up 0.6s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  
+  @keyframes reveal-up {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .reveal-fade {
+    animation: reveal-fade 0.8s ease-out forwards;
+    opacity: 0;
+  }
+  
+  @keyframes reveal-fade {
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
