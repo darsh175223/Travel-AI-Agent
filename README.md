@@ -2,6 +2,9 @@
 
 This project is a web application that uses AI to help users plan their travel itineraries. The user can input a destination, and the application will ask follow-up questions to generate a personalized travel plan.
 
+<img width="1860" height="836" alt="Image" src="https://github.com/user-attachments/assets/4abe5c22-cd7a-4a7a-9df9-6cf4f614d7ce" />
+
+
 ## Features
 
 -   **AI-powered Itinerary Generation:** Get a personalized travel itinerary based on your destination and preferences.
